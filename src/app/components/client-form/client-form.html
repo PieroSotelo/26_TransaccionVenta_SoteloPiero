@@ -1,0 +1,44 @@
+<section class="form-card">
+	<h2>{{ isEditing ? 'Editar cliente' : 'Nuevo cliente' }}</h2>
+
+	<form [formGroup]="form" (ngSubmit)="submitForm()" class="client-form">
+		<label for="nombre">Nombre</label>
+		<input id="nombre" type="text" formControlName="nombre" placeholder="Ej. Laura" />
+		@if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+			<small class="error">El nombre es obligatorio (min. 2 caracteres).</small>
+		}
+
+		<label for="apellido">Apellido</label>
+		<input id="apellido" type="text" formControlName="apellido" placeholder="Ej. Gomez" />
+		@if (form.controls.apellido.touched && form.controls.apellido.invalid) {
+			<small class="error">El apellido es obligatorio (min. 2 caracteres).</small>
+		}
+
+		<label for="email">Email</label>
+		<input id="email" type="email" formControlName="email" placeholder="correo@dominio.com" />
+		@if (form.controls.email.touched && form.controls.email.invalid) {
+			<small class="error">Ingresa un email valido.</small>
+		}
+
+		<label for="telefono">Telefono</label>
+		<input id="telefono" type="text" formControlName="telefono" placeholder="5551234567" />
+		@if (form.controls.telefono.touched && form.controls.telefono.invalid) {
+			<small class="error">Ingresa un telefono valido (7-15 caracteres).</small>
+		}
+
+		<label for="activo">Estado</label>
+		<select id="activo" formControlName="activo">
+			<option [ngValue]="true">Activo</option>
+			<option [ngValue]="false">Inactivo</option>
+		</select>
+
+		<div class="actions">
+			<button type="submit" [disabled]="form.invalid">
+				{{ isEditing ? 'Guardar cambios' : 'Crear cliente' }}
+			</button>
+			@if (isEditing) {
+				<button type="button" class="secondary" (click)="cancelEdit()">Cancelar</button>
+			}
+		</div>
+	</form>
+</section>

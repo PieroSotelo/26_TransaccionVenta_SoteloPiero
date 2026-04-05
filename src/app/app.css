@@ -1,0 +1,12 @@
+:host {
+	display: block;
+	min-height: 100vh;
+	background: #f3f3f3;
+	color: #1f2937;
+}
+
+.app-shell {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 1rem 0.9rem;
+}
