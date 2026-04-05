@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'app-header',
@@ -8,6 +8,13 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Header {
-  readonly title = 'CRUD de Clientes';
-  readonly subtitle = 'Crear, editar, eliminar y restaurar';
+  @Input() showBackButton = false;
+  @Output() onBack = new EventEmitter<void>();
+
+  readonly title = 'Gestión del Fundo';
+  readonly subtitle = 'Administra clientes, productos y trabajadores';
+
+  goBack() {
+    this.onBack.emit();
+  }
 }

@@ -1,0 +1,89 @@
+﻿<form [formGroup]="form" (ngSubmit)="submit()">
+  <h3>{{ isEdit ? 'Editar Producto' : 'Nuevo Producto' }}</h3>
+
+  <div class="form-group">
+    <label for="nombre">Nombre del Producto</label>
+    <input
+      id="nombre"
+      type="text"
+      formControlName="nombre"
+      placeholder="Ej: Tomate"
+    />
+    <div *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched" class="error">
+      El nombre es requerido y debe tener al menos 3 caracteres
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="descripcion">Descripción</label>
+    <textarea
+      id="descripcion"
+      formControlName="descripcion"
+      placeholder="Describe el producto..."
+      rows="4"
+    ></textarea>
+    <div *ngIf="form.get('descripcion')?.invalid && form.get('descripcion')?.touched" class="error">
+      La descripción es requerida y debe tener al menos 10 caracteres
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="tipo">Tipo de producto</label>
+    <select id="tipo" formControlName="tipo">
+      <option value="">Selecciona un tipo</option>
+      <option value="Hortalizas">Hortalizas</option>
+      <option value="Citricos">Citricos</option>
+    </select>
+    <div *ngIf="form.get('tipo')?.invalid && form.get('tipo')?.touched" class="error">
+      El tipo es requerido
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="stock">Stock (kg)</label>
+    <input
+      id="stock"
+      type="number"
+      formControlName="stock"
+      placeholder="0"
+      min="0"
+    />
+    <div *ngIf="form.get('stock')?.invalid && form.get('stock')?.touched" class="error">
+      El stock debe ser un número mayor o igual a 0
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="precio">Precio</label>
+    <div class="input-prefix-group">
+      <span class="input-prefix">S/</span>
+      <input
+        id="precio"
+        type="number"
+        formControlName="precio"
+        placeholder="0.00"
+        min="0"
+        step="0.01"
+      />
+    </div>
+    <div *ngIf="form.get('precio')?.invalid && form.get('precio')?.touched" class="error">
+      El precio debe ser un número mayor o igual a 0
+    </div>
+  </div>
+
+  <div class="form-group checkbox">
+    <label for="estado">
+      <input id="estado" type="checkbox" formControlName="estado" />
+      Producto Activo
+    </label>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+      {{ isEdit ? 'Actualizar' : 'Crear' }}
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="cancel()">
+      Cancelar
+    </button>
+  </div>
+</form>

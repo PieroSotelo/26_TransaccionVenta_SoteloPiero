@@ -1,0 +1,72 @@
+﻿<div class="productos-list">
+  <div *ngIf="productos.length === 0" class="empty-state">
+    <p>{{ emptyMessage }}</p>
+  </div>
+
+  <div *ngIf="productos.length > 0" class="table-responsive">
+    <table class="productos-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Tipo</th>
+          <th>Stock (kg)</th>
+          <th>Precio</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let producto of productos" [class.inactive]="!producto.estado">
+          <td>{{ producto.id }}</td>
+          <td>{{ producto.nombre }}</td>
+          <td>{{ producto.descripcion }}</td>
+          <td>
+            <span class="badge" [ngClass]="'badge-' + producto.tipo.toLowerCase().replace(' ', '-')">
+              {{ producto.tipo }}
+            </span>
+          </td>
+          <td>{{ producto.stock }}</td>
+          <td>S/ {{ producto.precio | number:'1.2-2' }}</td>
+          <td>
+            <span class="status" [class.active]="producto.estado">
+              {{ producto.estado ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <ng-container *ngIf="!showRestore; else restoreButton">
+                <button
+                  class="btn btn-edit"
+                  (click)="editProducto(producto.id)"
+                  [disabled]="!producto.estado"
+                  title="Editar"
+                >
+                  Editar
+                </button>
+                <button
+                  class="btn btn-delete"
+                  (click)="deleteProducto(producto.id)"
+                  [disabled]="!producto.estado"
+                  title="Desactivar"
+                >
+                  Eliminar
+                </button>
+              </ng-container>
+              <ng-template #restoreButton>
+                <button
+                  class="btn btn-restore"
+                  (click)="restoreProducto(producto.id)"
+                  title="Reactivar"
+                >
+                  Reactivar
+                </button>
+              </ng-template>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
