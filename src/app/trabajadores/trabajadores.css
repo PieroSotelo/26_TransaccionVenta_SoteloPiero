@@ -1,0 +1,130 @@
+/* CONTENEDOR PRINCIPAL */
+.home-container {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* TÍTULOS */
+h2 {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #dee2e6;
+  padding-bottom: 10px;
+}
+
+/* TARJETAS (CARD) AL ESTILO "PRODUCTOS" */
+.card {
+  background: white;
+  border: 1px solid #e3e6f0;
+  border-radius: 4px;
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+/* FORMULARIO ESTILO "NUEVO PRODUCTO" */
+.client-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #4e73df; /* Azul suave para los labels */
+  margin-top: 10px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d3e2;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #6e707e;
+  background-color: #fff;
+}
+
+input:focus {
+  border-color: #bac8f3;
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+}
+
+/* TABLA ESTILO "DATOS" */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: white;
+}
+
+th {
+  background-color: #f8f9fc;
+  color: #4e73df;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 12px;
+  padding: 12px;
+  border-bottom: 2px solid #e3e6f0;
+  text-align: left;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e3e6f0;
+  font-size: 14px;
+  color: #5a5c69;
+}
+
+tr:hover {
+  background-color: #f8f9fc;
+}
+
+/* BOTONES ESTILO "GRISEADOS" (COMO EN TU FOTO) */
+button {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid #d1d3e2;
+}
+
+.btn-guardar {
+  background-color: #4e73df;
+  color: white;
+  border: none;
+}
+
+.btn-guardar:disabled {
+  background-color: #eaecf4;
+  color: #bebebe;
+}
+
+.btn-editar, .btn-eliminar, .secondary {
+  background-color: #f8f9fc;
+  color: #3a3b45;
+}
+
+.btn-editar:hover, .btn-eliminar:hover {
+  background-color: #eaecf4;
+}
+
+.btn-eliminar {
+  color: #e74a3b; /* Texto rojo para eliminar */
+}
+
+/* ESTADOS */
+.status-active {
+  background-color: #1cc88a;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
