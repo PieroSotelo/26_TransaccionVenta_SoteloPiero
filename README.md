@@ -4,13 +4,20 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 ## Development server
 
-To start a local development server, run:
+To start frontend + API in local development, run:
 
 ```bash
-ng serve
+npm start
 ```
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+
+If you need to run services separately:
+
+```bash
+npm run start:fe
+npm run start:api
+```
 
 ## Code scaffolding
 

@@ -1,4 +1,9 @@
 <div class="home-container">
+  <app-trabajador-form
+    [trabajador]="seleccionado"
+    (guardar)="load()">
+  </app-trabajador-form>
+
   <section class="list-section">
     <div class="header-list">
       <h2>Trabajadores Registrados</h2>
@@ -37,9 +42,4 @@
       </tbody>
     </table>
   </section>
-
-  <app-trabajador-form
-    [trabajador]="seleccionado"
-    (guardar)="load()">
-  </app-trabajador-form>
 </div>

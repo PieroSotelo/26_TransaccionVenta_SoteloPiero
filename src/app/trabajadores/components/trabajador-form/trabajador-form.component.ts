@@ -112,8 +112,6 @@ export class TrabajadorFormComponent implements OnChanges, OnInit {
   if (data.identificador > 0) {
     this.service.update(data).subscribe(() => this.finalizar());
   } else {
-    // Le damos un ID basado en la hora para que no se repitan
-    data.identificador = Date.now(); 
     this.service.create(data).subscribe(() => this.finalizar());
   }
 }

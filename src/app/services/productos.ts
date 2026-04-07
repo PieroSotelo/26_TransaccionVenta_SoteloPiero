@@ -1,4 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, map } from 'rxjs';
 
 export interface Producto {
   id: number;
@@ -15,123 +17,43 @@ export interface Producto {
   providedIn: 'root',
 })
 export class ProductosService {
-  private productos: Producto[] = [
-    {
-      id: 1,
-      nombre: 'Tomate',
-      descripcion: 'Tomate rojo fresco, cosechado diariamente',
-      tipo: 'Hortalizas',
-      stock: 150,
-      precio: 3.5,
-      estado: true,
-      eliminado: false,
-    },
-    {
-      id: 2,
-      nombre: 'Papa',
-      descripcion: 'Papa criolla de buena calidad',
-      tipo: 'Tubérculos',
-      stock: 200,
-      precio: 2.8,
-      estado: true,
-      eliminado: false,
-    },
-    {
-      id: 3,
-      nombre: 'Zanahoria',
-      descripcion: 'Zanahoria naranja, libre de plagas',
-      tipo: 'Hortalizas',
-      stock: 120,
-      precio: 4.2,
-      estado: true,
-      eliminado: false,
-    },
-  ];
-  private nextProductoId = 4;
+  private readonly http = inject(HttpClient);
+  private readonly baseUrl = 'http://localhost:3000/api/productos';
 
-  getAllProductos(): Producto[] {
-    return this.productos
-      .filter((p) => !p.eliminado)
-      .map((p) => ({ ...p }));
+  getAllProductos(): Observable<Producto[]> {
+    return this.http
+      .get<Producto[]>(this.baseUrl)
+      .pipe(map((productos) => productos.filter((p) => !p.eliminado)));
   }
 
-  getInactiveProductos(): Producto[] {
-    return this.productos
-      .filter((p) => p.eliminado)
-      .map((p) => ({ ...p }));
+  getInactiveProductos(): Observable<Producto[]> {
+    return this.http
+      .get<Producto[]>(this.baseUrl)
+      .pipe(map((productos) => productos.filter((p) => p.eliminado)));
   }
 
-  findProductoById(id: number): Producto | undefined {
-    const producto = this.productos.find((item) => item.id === id);
-    return producto ? { ...producto } : undefined;
+  findProductoById(id: number): Observable<Producto> {
+    return this.http.get<Producto>(`${this.baseUrl}/${id}`);
   }
 
   createProducto(
     data: Omit<Producto, 'id' | 'eliminado'>
-  ): Producto {
-    const newProducto: Producto = {
-      id: this.nextProductoId++,
-      eliminado: false,
-      ...data,
-    };
-
-    this.productos = [...this.productos, newProducto];
-    return { ...newProducto };
+  ): Observable<Producto> {
+    return this.http.post<Producto>(this.baseUrl, data);
   }
 
   updateProducto(
     id: number,
     data: Omit<Producto, 'id' | 'eliminado'>
-  ): Producto | null {
-    this.productos = this.productos.map((producto) => {
-      if (producto.id !== id) {
-        return producto;
-      }
-
-      return {
-        ...producto,
-        ...data,
-      };
-    });
-
-    return this.findProductoById(id) ?? null;
+  ): Observable<Producto> {
+    return this.http.put<Producto>(`${this.baseUrl}/${id}`, data);
   }
 
-  softDeleteProducto(id: number): boolean {
-    let found = false;
-
-    this.productos = this.productos.map((producto) => {
-      if (producto.id !== id) {
-        return producto;
-      }
-
-      found = true;
-      return {
-        ...producto,
-        estado: false,
-        eliminado: true,
-      };
-    });
-
-    return found;
+  softDeleteProducto(id: number): Observable<void> {
+    return this.http.patch<void>(`${this.baseUrl}/${id}/delete`, {});
   }
 
-  restoreProducto(id: number): boolean {
-    let found = false;
-
-    this.productos = this.productos.map((producto) => {
-      if (producto.id !== id) {
-        return producto;
-      }
-
-      found = true;
-      return {
-        ...producto,
-        estado: true,
-        eliminado: false,
-      };
-    });
-
-    return found;
+  restoreProducto(id: number): Observable<void> {
+    return this.http.patch<void>(`${this.baseUrl}/${id}/restore`, {});
   }
 }

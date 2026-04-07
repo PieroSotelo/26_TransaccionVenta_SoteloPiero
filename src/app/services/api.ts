@@ -1,4 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 export interface Client {
   id: number;
@@ -14,98 +16,30 @@ export interface Client {
   providedIn: 'root',
 })
 export class Api {
-  private clients: Client[] = [
-    {
-      id: 1,
-      nombre: 'Ana',
-      apellido: 'Lopez',
-      email: 'ana@correo.com',
-      telefono: '5551234567',
-      activo: true,
-      eliminado: false,
-    },
-    {
-      id: 2,
-      nombre: 'Carlos',
-      apellido: 'Perez',
-      email: 'carlos@correo.com',
-      telefono: '5559876543',
-      activo: true,
-      eliminado: false,
-    },
-  ];
-  private nextClientId = 3;
+  private readonly http = inject(HttpClient);
+  private readonly baseUrl = 'http://localhost:3000/api/clients';
 
-  getAllClients(): Client[] {
-    return this.clients.map((client) => ({ ...client }));
+  getAllClients(): Observable<Client[]> {
+    return this.http.get<Client[]>(this.baseUrl);
   }
 
-  findClientById(id: number): Client | undefined {
-    const client = this.clients.find((item) => item.id === id);
-    return client ? { ...client } : undefined;
+  findClientById(id: number): Observable<Client> {
+    return this.http.get<Client>(`${this.baseUrl}/${id}`);
   }
 
-  createClient(data: Omit<Client, 'id' | 'eliminado'>): Client {
-    const newClient: Client = {
-      id: this.nextClientId++,
-      eliminado: false,
-      ...data,
-    };
-
-    this.clients = [...this.clients, newClient];
-    return { ...newClient };
+  createClient(data: Omit<Client, 'id' | 'eliminado'>): Observable<Client> {
+    return this.http.post<Client>(this.baseUrl, data);
   }
 
-  updateClient(id: number, data: Omit<Client, 'id' | 'eliminado'>): Client | null {
-    this.clients = this.clients.map((client) => {
-      if (client.id !== id) {
-        return client;
-      }
-
-      return {
-        ...client,
-        ...data,
-      };
-    });
-
-    return this.findClientById(id) ?? null;
+  updateClient(id: number, data: Omit<Client, 'id' | 'eliminado'>): Observable<Client> {
+    return this.http.put<Client>(`${this.baseUrl}/${id}`, data);
   }
 
-  softDeleteClient(id: number): boolean {
-    let found = false;
-
-    this.clients = this.clients.map((client) => {
-      if (client.id !== id) {
-        return client;
-      }
-
-      found = true;
-      return {
-        ...client,
-        activo: false,
-        eliminado: true,
-      };
-    });
-
-    return found;
+  softDeleteClient(id: number): Observable<void> {
+    return this.http.patch<void>(`${this.baseUrl}/${id}/delete`, {});
   }
 
-  restoreClient(id: number): boolean {
-    let found = false;
-
-    this.clients = this.clients.map((client) => {
-      if (client.id !== id) {
-        return client;
-      }
-
-      found = true;
-      return {
-        ...client,
-        activo: true,
-        eliminado: false,
-      };
-    });
-
-    return found;
+  restoreClient(id: number): Observable<void> {
+    return this.http.patch<void>(`${this.baseUrl}/${id}/restore`, {});
   }
 }

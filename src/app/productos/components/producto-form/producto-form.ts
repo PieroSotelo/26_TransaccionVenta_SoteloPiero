@@ -55,10 +55,9 @@ export class ProductoForm implements OnInit, OnChanges {
     }
 
     this.isEdit = true;
-    const producto = this.productosService.findProductoById(this.productoId);
-    if (producto) {
+    this.productosService.findProductoById(this.productoId).subscribe((producto) => {
       this.form.patchValue(producto);
-    }
+    });
   }
 
   submit() {
@@ -67,12 +66,14 @@ export class ProductoForm implements OnInit, OnChanges {
     }
 
     if (this.isEdit && this.productoId) {
-      this.productosService.updateProducto(this.productoId, this.form.value);
+      this.productosService.updateProducto(this.productoId, this.form.value).subscribe(() => {
+        this.onSave.emit();
+      });
     } else {
-      this.productosService.createProducto(this.form.value);
+      this.productosService.createProducto(this.form.value).subscribe(() => {
+        this.onSave.emit();
+      });
     }
-
-    this.onSave.emit();
   }
 
   cancel() {

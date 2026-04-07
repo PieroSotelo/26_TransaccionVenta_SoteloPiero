@@ -18,7 +18,9 @@ export class Productos implements OnInit {
   }
 
   loadProductos() {
-    this.productos = this.productosService.getAllProductos();
+    this.productosService.getAllProductos().subscribe((productos) => {
+      this.productos = productos;
+    });
   }
 
   openForm(id?: number) {
@@ -36,8 +38,9 @@ export class Productos implements OnInit {
 
   deleteProducto(id: number) {
     if (confirm('¿Estás seguro de que deseas desactivar este producto?')) {
-      this.productosService.softDeleteProducto(id);
-      this.loadProductos();
+      this.productosService.softDeleteProducto(id).subscribe(() => {
+        this.loadProductos();
+      });
     }
   }
 }

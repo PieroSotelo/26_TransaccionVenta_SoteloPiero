@@ -1,71 +1,32 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Trabajador } from './trabajador.model';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TrabajadorService {
-  private STORAGE_KEY = 'mis_trabajadores';
+  private readonly http = inject(HttpClient);
+  private readonly baseUrl = 'http://localhost:3000/api/trabajadores';
 
-  constructor() {}
-
-  // Obtener todos desde el navegador
   getAll(): Observable<Trabajador[]> {
-    const data = localStorage.getItem(this.STORAGE_KEY);
-    const trabajadores = data ? JSON.parse(data) : [];
-    return of(trabajadores);
+    return this.http.get<Trabajador[]>(this.baseUrl);
   }
 
-  // Guardar uno nuevo
-  create(trabajador: Trabajador): Observable<boolean> {
-    const data = localStorage.getItem(this.STORAGE_KEY);
-    const trabajadores: Trabajador[] = data ? JSON.parse(data) : [];
-    
-    trabajadores.push(trabajador);
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(trabajadores));
-    return of(true);
+  create(trabajador: Trabajador): Observable<Trabajador> {
+    return this.http.post<Trabajador>(this.baseUrl, trabajador);
   }
 
-  // Actualizar uno existente
-  update(trabajador: Trabajador): Observable<boolean> {
-    const data = localStorage.getItem(this.STORAGE_KEY);
-    let trabajadores: Trabajador[] = data ? JSON.parse(data) : [];
-    
-    const index = trabajadores.findIndex(t => t.identificador === trabajador.identificador);
-    if (index !== -1) {
-      trabajadores[index] = trabajador;
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(trabajadores));
-      return of(true);
-    }
-    return of(false);
+  update(trabajador: Trabajador): Observable<Trabajador> {
+    return this.http.put<Trabajador>(`${this.baseUrl}/${trabajador.identificador}`, trabajador);
   }
 
-  // Eliminar lógicamente (marcar como inactivo)
-  deleteLogical(id: number): Observable<boolean> {
-    const data = localStorage.getItem(this.STORAGE_KEY);
-    let trabajadores: Trabajador[] = data ? JSON.parse(data) : [];
-    
-    const index = trabajadores.findIndex(t => t.identificador === id);
-    if (index !== -1) {
-      trabajadores[index].estado = 'I';
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(trabajadores));
-      return of(true);
-    }
-    return of(false);
+  deleteLogical(id: number): Observable<void> {
+    return this.http.patch<void>(`${this.baseUrl}/${id}/delete`, {});
   }
 
-  // Restaurar trabajador
-  restore(id: number): Observable<boolean> {
-    const data = localStorage.getItem(this.STORAGE_KEY);
-    let trabajadores: Trabajador[] = data ? JSON.parse(data) : [];
-    
-    const index = trabajadores.findIndex(t => t.identificador === id);
-    if (index !== -1) {
-      trabajadores[index].estado = 'A';
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(trabajadores));
-      return of(true);
-    }
-    return of(false);
+  restore(id: number): Observable<void> {
+    return this.http.patch<void>(`${this.baseUrl}/${id}/restore`, {});
   }
 }

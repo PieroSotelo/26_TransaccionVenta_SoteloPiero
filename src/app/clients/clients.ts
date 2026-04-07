@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { Api, Client } from '../services/api';
 
 type ClientFilter = 'active' | 'inactive' | 'deleted';
@@ -10,12 +10,16 @@ type ClientFilter = 'active' | 'inactive' | 'deleted';
   styleUrl: './clients.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Clients {
+export class Clients implements OnInit {
   private readonly api = inject(Api);
 
-  readonly clients = signal<Client[]>(this.api.getAllClients());
+  readonly clients = signal<Client[]>([]);
   readonly selectedClientId = signal<number | null>(null);
   readonly currentFilter = signal<ClientFilter>('active');
+
+  ngOnInit(): void {
+    this.loadClients();
+  }
 
   readonly visibleClients = computed(() => {
     const filter = this.currentFilter();
@@ -40,21 +44,30 @@ export class Clients {
     return this.clients().find((client) => client.id === selectedId && !client.eliminado) ?? null;
   });
 
+  private loadClients(): void {
+    this.api.getAllClients().subscribe((clients) => {
+      this.clients.set(clients);
+    });
+  }
+
   handleSave(clientData: Omit<Client, 'id' | 'eliminado'>): void {
     const selectedId = this.selectedClientId();
 
     if (selectedId === null) {
-      this.api.createClient(clientData);
+      this.api.createClient(clientData).subscribe(() => {
+        this.loadClients();
+        this.cancelEdit();
+      });
     } else {
-      this.api.updateClient(selectedId, clientData);
+      this.api.updateClient(selectedId, clientData).subscribe(() => {
+        this.loadClients();
+        this.cancelEdit();
+      });
     }
-
-    this.clients.set(this.api.getAllClients());
-    this.cancelEdit();
   }
 
   handleEditRequest(clientId: number): void {
-    const client = this.api.findClientById(clientId);
+    const client = this.clients().find((item) => item.id === clientId);
     if (!client || client.eliminado) {
       return;
     }
@@ -63,17 +76,19 @@ export class Clients {
   }
 
   handleDeleteRequest(clientId: number): void {
-    this.api.softDeleteClient(clientId);
-    if (this.selectedClientId() === clientId) {
-      this.cancelEdit();
-    }
+    this.api.softDeleteClient(clientId).subscribe(() => {
+      if (this.selectedClientId() === clientId) {
+        this.cancelEdit();
+      }
 
-    this.clients.set(this.api.getAllClients());
+      this.loadClients();
+    });
   }
 
   handleRestoreRequest(clientId: number): void {
-    this.api.restoreClient(clientId);
-    this.clients.set(this.api.getAllClients());
+    this.api.restoreClient(clientId).subscribe(() => {
+      this.loadClients();
+    });
   }
 
   onFilterChange(filter: ClientFilter): void {
