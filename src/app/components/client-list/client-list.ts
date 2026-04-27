@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
-import { Client } from '../../services/api';
+import { Client } from '../../app/services/api.service';
 
 type ClientFilter = 'active' | 'inactive' | 'deleted';
 

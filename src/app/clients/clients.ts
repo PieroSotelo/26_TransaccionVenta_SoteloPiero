@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
-import { Api, Client } from '../services/api';
+import { ApiService, Client } from '../app/services/api.service';
 
 type ClientFilter = 'active' | 'inactive' | 'deleted';
 
@@ -11,7 +11,7 @@ type ClientFilter = 'active' | 'inactive' | 'deleted';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Clients implements OnInit {
-  private readonly api = inject(Api);
+  private readonly api = inject(ApiService);
 
   readonly clients = signal<Client[]>([]);
   readonly selectedClientId = signal<number | null>(null);

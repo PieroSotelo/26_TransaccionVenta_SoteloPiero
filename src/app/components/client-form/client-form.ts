@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { Client } from '../../services/api';
+import { Client } from '../../app/services/api.service';
 
 type ClientFormValue = Omit<Client, 'id' | 'eliminado'>;
 
