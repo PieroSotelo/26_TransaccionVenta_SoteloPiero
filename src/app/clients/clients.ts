@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
-import { ApiService, Client } from '../app/services/api.service';
+import { ApiService, Client } from '../services/api.service';
 
 type ClientFilter = 'active' | 'inactive' | 'deleted';
 

@@ -21,12 +21,14 @@ export class ProductoForm implements OnInit, OnChanges {
     private productosService: ProductosService
   ) {
     this.form = this.formBuilder.group({
-      nombre: ['', [Validators.required, Validators.minLength(3)]],
-      descripcion: ['', [Validators.required, Validators.minLength(10)]],
-      tipo: ['', Validators.required],
-      stock: [0, [Validators.required, Validators.min(0)]],
-      precio: [0, [Validators.required, Validators.min(0)]],
-      estado: [true],
+      category_id: [0, [Validators.required, Validators.min(1)]],
+      supplier_id: [0, [Validators.required, Validators.min(1)]],
+      name: ['', [Validators.required, Validators.minLength(3)]],
+      description: ['', [Validators.required, Validators.minLength(10)]],
+      media_unit: ['', [Validators.required, Validators.minLength(1)]],
+      unit_price: [0, [Validators.required, Validators.min(0)]],
+      expiration_date: ['', Validators.required],
+      state: ['A', Validators.required],
     });
   }
 
@@ -44,12 +46,14 @@ export class ProductoForm implements OnInit, OnChanges {
     if (!this.productoId) {
       this.isEdit = false;
       this.form.reset({
-        nombre: '',
-        descripcion: '',
-        tipo: '',
-        stock: 0,
-        precio: 0,
-        estado: true,
+        category_id: 0,
+        supplier_id: 0,
+        name: '',
+        description: '',
+        media_unit: '',
+        unit_price: 0,
+        expiration_date: '',
+        state: 'A',
       });
       return;
     }

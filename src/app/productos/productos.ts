@@ -39,8 +39,17 @@ export class Productos implements OnInit {
   deleteProducto(id: number) {
     if (confirm('¿Estás seguro de que deseas desactivar este producto?')) {
       this.productosService.softDeleteProducto(id).subscribe(() => {
+        if (this.editingProductoId === id) {
+          this.closeForm();
+        }
         this.loadProductos();
       });
     }
+  }
+
+  restoreProducto(id: number) {
+    this.productosService.restoreProducto(id).subscribe(() => {
+      this.loadProductos();
+    });
   }
 }

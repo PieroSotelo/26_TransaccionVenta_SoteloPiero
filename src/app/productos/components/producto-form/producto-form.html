@@ -2,80 +2,105 @@
   <h3>{{ isEdit ? 'Editar Producto' : 'Nuevo Producto' }}</h3>
 
   <div class="form-group">
-    <label for="nombre">Nombre del Producto</label>
+    <label for="category_id">ID de categoría</label>
     <input
-      id="nombre"
+      id="category_id"
+      type="number"
+      formControlName="category_id"
+      placeholder="Ej: 1"
+      min="1"
+    />
+    <div *ngIf="form.get('category_id')?.invalid && form.get('category_id')?.touched" class="error">
+      La categoría es requerida
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="supplier_id">ID de proveedor</label>
+    <input
+      id="supplier_id"
+      type="number"
+      formControlName="supplier_id"
+      placeholder="Ej: 1"
+      min="1"
+    />
+    <div *ngIf="form.get('supplier_id')?.invalid && form.get('supplier_id')?.touched" class="error">
+      El proveedor es requerido
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="name">Nombre del producto</label>
+    <input
+      id="name"
       type="text"
-      formControlName="nombre"
+      formControlName="name"
       placeholder="Ej: Tomate"
     />
-    <div *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched" class="error">
+    <div *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="error">
       El nombre es requerido y debe tener al menos 3 caracteres
     </div>
   </div>
 
   <div class="form-group">
-    <label for="descripcion">Descripción</label>
-    <textarea
-      id="descripcion"
-      formControlName="descripcion"
+    <label for="description">Descripción</label>
+    <input
+      id="description"
+      type="text"
+      formControlName="description"
       placeholder="Describe el producto..."
-      rows="4"
-    ></textarea>
-    <div *ngIf="form.get('descripcion')?.invalid && form.get('descripcion')?.touched" class="error">
+    />
+    <div *ngIf="form.get('description')?.invalid && form.get('description')?.touched" class="error">
       La descripción es requerida y debe tener al menos 10 caracteres
     </div>
   </div>
 
   <div class="form-group">
-    <label for="tipo">Tipo de producto</label>
-    <select id="tipo" formControlName="tipo">
-      <option value="">Selecciona un tipo</option>
-      <option value="Hortalizas">Hortalizas</option>
-      <option value="Citricos">Citricos</option>
-    </select>
-    <div *ngIf="form.get('tipo')?.invalid && form.get('tipo')?.touched" class="error">
-      El tipo es requerido
-    </div>
-  </div>
-
-  <div class="form-group">
-    <label for="stock">Stock (kg)</label>
+    <label for="media_unit">Unidad de medida</label>
     <input
-      id="stock"
-      type="number"
-      formControlName="stock"
-      placeholder="0"
-      min="0"
+      id="media_unit"
+      type="text"
+      formControlName="media_unit"
+      placeholder="Ej: kg"
     />
-    <div *ngIf="form.get('stock')?.invalid && form.get('stock')?.touched" class="error">
-      El stock debe ser un número mayor o igual a 0
+    <div *ngIf="form.get('media_unit')?.invalid && form.get('media_unit')?.touched" class="error">
+      La unidad de medida es requerida
     </div>
   </div>
 
   <div class="form-group">
-    <label for="precio">Precio</label>
-    <div class="input-prefix-group">
-      <span class="input-prefix">S/</span>
-      <input
-        id="precio"
-        type="number"
-        formControlName="precio"
-        placeholder="0.00"
-        min="0"
-        step="0.01"
-      />
-    </div>
-    <div *ngIf="form.get('precio')?.invalid && form.get('precio')?.touched" class="error">
+    <label for="unit_price">Precio unitario</label>
+    <input
+      id="unit_price"
+      type="number"
+      formControlName="unit_price"
+      placeholder="0.00"
+      min="0"
+      step="0.01"
+    />
+    <div *ngIf="form.get('unit_price')?.invalid && form.get('unit_price')?.touched" class="error">
       El precio debe ser un número mayor o igual a 0
     </div>
   </div>
 
+  <div class="form-group">
+    <label for="expiration_date">Fecha de vencimiento</label>
+    <input
+      id="expiration_date"
+      type="datetime-local"
+      formControlName="expiration_date"
+    />
+    <div *ngIf="form.get('expiration_date')?.invalid && form.get('expiration_date')?.touched" class="error">
+      La fecha de vencimiento es requerida
+    </div>
+  </div>
+
   <div class="form-group checkbox">
-    <label for="estado">
-      <input id="estado" type="checkbox" formControlName="estado" />
-      Producto Activo
-    </label>
+    <label for="state">Estado</label>
+    <select id="state" formControlName="state">
+      <option value="A">Activo</option>
+      <option value="I">Inactivo</option>
+    </select>
   </div>
 
   <div class="form-actions">

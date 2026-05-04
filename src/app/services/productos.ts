@@ -1,103 +1,130 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, catchError, map, switchMap } from 'rxjs';
 
 export interface Producto {
-  id: number;
-  nombre: string;
-  descripcion: string;
-  tipo: string;
-  stock: number;
-  precio: number;
-  estado: boolean;
-  eliminado: boolean;
+	id: number;
+	category_id: number;
+	supplier_id: number;
+	name: string;
+	description: string;
+	media_unit: string;
+	unit_price: number;
+	expiration_date: string;
+	state: string;
+	created_date?: string;
+	update_date?: string;
+	deleted_date?: string | null;
+	restored_date?: string | null;
 }
 
 interface BackendProducto {
-  id: number;
-  nombre: string;
-  descripcion: string;
-  tipo: string;
-  stock: number;
-  estado: string;
-  deletedAt?: string | null;
+	id?: number;
+	category_id?: number;
+	supplier_id?: number;
+	name?: string;
+	description?: string;
+	media_unit?: string;
+	unit_price?: number;
+	expiration_date?: string;
+	state?: string;
+	created_date?: string;
+	update_date?: string;
+	deleted_date?: string | null;
+	restored_date?: string | null;
 }
 
 @Injectable({
-  providedIn: 'root',
+	providedIn: 'root'
 })
 export class ProductosService {
-  private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'http://localhost:8080/v1/api/producto';
+	private readonly http = inject(HttpClient);
+	private readonly baseUrl = 'http://localhost:8080/api/product';
 
-  getAllProductos(): Observable<Producto[]> {
-    return this.http
-      .get<BackendProducto[]>(`${this.baseUrl}/state/A`)
-      .pipe(map((productos) => productos.map((p) => this.fromBackend(p))));
-  }
+	getAllProductos(): Observable<Producto[]> {
+		return this.http
+			.get<BackendProducto[] | BackendProducto>(this.baseUrl)
+			.pipe(map((payload) => this.toList(payload).map((producto) => this.fromBackend(producto))));
+	}
 
-  getInactiveProductos(): Observable<Producto[]> {
-    return this.http
-      .get<BackendProducto[]>(`${this.baseUrl}/state/I`)
-      .pipe(map((productos) => productos.map((p) => this.fromBackend(p))));
-  }
+	findProductoById(id: number): Observable<Producto> {
+		return this.http
+			.get<BackendProducto>(`${this.baseUrl}/${id}`)
+			.pipe(map((producto) => this.fromBackend(producto)));
+	}
 
-  findProductoById(id: number): Observable<Producto> {
-    return this.http
-      .get<BackendProducto>(`${this.baseUrl}/${id}`)
-      .pipe(map((producto) => this.fromBackend(producto)));
-  }
+	createProducto(data: Omit<Producto, 'id' | 'created_date' | 'update_date' | 'deleted_date' | 'restored_date'>): Observable<Producto> {
+		return this.http
+			.post<BackendProducto>(this.baseUrl, this.toBackend(data))
+			.pipe(map((producto) => this.fromBackend(producto)));
+	}
 
-  createProducto(
-    data: Omit<Producto, 'id' | 'eliminado'>
-  ): Observable<Producto> {
-    return this.http
-      .post<BackendProducto>(`${this.baseUrl}/save`, this.toBackend(data))
-      .pipe(map((producto) => this.fromBackend(producto)));
-  }
+	updateProducto(id: number, data: Omit<Producto, 'id' | 'created_date' | 'update_date' | 'deleted_date' | 'restored_date'>): Observable<Producto> {
+		const payload = this.toBackend(data);
 
-  updateProducto(
-    id: number,
-    data: Omit<Producto, 'id' | 'eliminado'>
-  ): Observable<Producto> {
-    return this.http
-      .put<BackendProducto>(`${this.baseUrl}/update/${id}`, this.toBackend(data))
-      .pipe(map((producto) => this.fromBackend(producto)));
-  }
+		return this.http
+			.put<BackendProducto>(`${this.baseUrl}/${id}`, payload)
+			.pipe(
+				catchError(() => this.http.put<BackendProducto>(`${this.baseUrl}/update/${id}`, payload)),
+				map((producto) => this.fromBackend(producto))
+			);
+	}
 
-  softDeleteProducto(id: number): Observable<Producto> {
-    return this.http
-      .patch<BackendProducto>(`${this.baseUrl}/delete/${id}`, {})
-      .pipe(map((producto) => this.fromBackend(producto)));
-  }
+	softDeleteProducto(id: number): Observable<Producto> {
+		return this.findProductoById(id)
+			.pipe(switchMap((producto) => this.updateProducto(id, this.toStatePayload(producto, 'I'))));
+	}
 
-  restoreProducto(id: number): Observable<Producto> {
-    return this.http
-      .patch<BackendProducto>(`${this.baseUrl}/restore/${id}`, {})
-      .pipe(map((producto) => this.fromBackend(producto)));
-  }
+	restoreProducto(id: number): Observable<Producto> {
+		return this.findProductoById(id)
+			.pipe(switchMap((producto) => this.updateProducto(id, this.toStatePayload(producto, 'A'))));
+	}
 
-  private fromBackend(producto: BackendProducto): Producto {
-    return {
-      id: producto.id,
-      nombre: producto.nombre,
-      descripcion: producto.descripcion,
-      tipo: producto.tipo,
-      stock: producto.stock,
-      // El backend no expone precio actualmente; se usa 0 para mantener la UI.
-      precio: 0,
-      estado: producto.estado === 'A',
-      eliminado: producto.deletedAt !== null && producto.deletedAt !== undefined,
-    };
-  }
+	private fromBackend(producto: BackendProducto): Producto {
+		return {
+			id: producto.id ?? 0,
+			category_id: producto.category_id ?? 0,
+			supplier_id: producto.supplier_id ?? 0,
+			name: producto.name ?? '',
+			description: producto.description ?? '',
+			media_unit: producto.media_unit ?? '',
+			unit_price: producto.unit_price ?? 0,
+			expiration_date: producto.expiration_date ?? '',
+			state: producto.state ?? 'A',
+			created_date: producto.created_date,
+			update_date: producto.update_date,
+			deleted_date: producto.deleted_date ?? null,
+			restored_date: producto.restored_date ?? null,
+		};
+	}
 
-  private toBackend(producto: Omit<Producto, 'id' | 'eliminado'>): Omit<BackendProducto, 'id' | 'deletedAt'> {
-    return {
-      nombre: producto.nombre,
-      descripcion: producto.descripcion,
-      tipo: producto.tipo,
-      stock: producto.stock,
-      estado: producto.estado ? 'A' : 'I',
-    };
-  }
+	private toBackend(producto: Omit<Producto, 'id' | 'created_date' | 'update_date' | 'deleted_date' | 'restored_date'>): Omit<BackendProducto, 'id' | 'created_date' | 'update_date' | 'deleted_date' | 'restored_date'> {
+		return {
+			category_id: producto.category_id,
+			supplier_id: producto.supplier_id,
+			name: producto.name,
+			description: producto.description,
+			media_unit: producto.media_unit,
+			unit_price: producto.unit_price,
+			expiration_date: producto.expiration_date,
+			state: producto.state,
+		};
+	}
+
+	private toList(payload: BackendProducto[] | BackendProducto): BackendProducto[] {
+		return Array.isArray(payload) ? payload : [payload];
+	}
+
+	private toStatePayload(producto: Producto, state: string): Omit<Producto, 'id' | 'created_date' | 'update_date' | 'deleted_date' | 'restored_date'> {
+		return {
+			category_id: producto.category_id,
+			supplier_id: producto.supplier_id,
+			name: producto.name,
+			description: producto.description,
+			media_unit: producto.media_unit,
+			unit_price: producto.unit_price,
+			expiration_date: producto.expiration_date,
+			state,
+		};
+	}
 }
