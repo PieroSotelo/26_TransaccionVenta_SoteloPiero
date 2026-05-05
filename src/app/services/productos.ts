@@ -34,6 +34,11 @@ interface BackendProducto {
 	restored_date?: string | null;
 }
 
+interface BackendProductoListResponse {
+	value?: BackendProducto[];
+	Count?: number;
+}
+
 @Injectable({
 	providedIn: 'root'
 })
@@ -43,7 +48,7 @@ export class ProductosService {
 
 	getAllProductos(): Observable<Producto[]> {
 		return this.http
-			.get<BackendProducto[] | BackendProducto>(this.baseUrl)
+			.get<BackendProducto[] | BackendProductoListResponse | BackendProducto>(this.baseUrl)
 			.pipe(map((payload) => this.toList(payload).map((producto) => this.fromBackend(producto))));
 	}
 
@@ -54,8 +59,16 @@ export class ProductosService {
 	}
 
 	createProducto(data: Omit<Producto, 'id' | 'created_date' | 'update_date' | 'deleted_date' | 'restored_date'>): Observable<Producto> {
+		const payload = {
+			...this.toBackend(data),
+			created_date: this.toBackendTimestamp(),
+			update_date: null,
+			deleted_date: null,
+			restored_date: null,
+		};
+
 		return this.http
-			.post<BackendProducto>(this.baseUrl, this.toBackend(data))
+			.post<BackendProducto>(`${this.baseUrl}/save`, payload)
 			.pipe(map((producto) => this.fromBackend(producto)));
 	}
 
@@ -111,8 +124,27 @@ export class ProductosService {
 		};
 	}
 
-	private toList(payload: BackendProducto[] | BackendProducto): BackendProducto[] {
-		return Array.isArray(payload) ? payload : [payload];
+	private toList(payload: BackendProducto[] | BackendProductoListResponse | BackendProducto): BackendProducto[] {
+		if (Array.isArray(payload)) {
+			return payload;
+		}
+
+		if ('value' in payload && Array.isArray(payload.value)) {
+			return payload.value;
+		}
+
+		return [payload as BackendProducto];
+	}
+
+	private toBackendTimestamp(date = new Date()): string {
+		const year = date.getFullYear();
+		const month = String(date.getMonth() + 1).padStart(2, '0');
+		const day = String(date.getDate()).padStart(2, '0');
+		const hours = String(date.getHours()).padStart(2, '0');
+		const minutes = String(date.getMinutes()).padStart(2, '0');
+		const seconds = String(date.getSeconds()).padStart(2, '0');
+
+		return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
 	}
 
 	private toStatePayload(producto: Producto, state: string): Omit<Producto, 'id' | 'created_date' | 'update_date' | 'deleted_date' | 'restored_date'> {
