@@ -4,7 +4,6 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 
-
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { Header } from './components/header/header';
@@ -15,9 +14,9 @@ import { ClientList } from './components/client-list/client-list';
 import { Productos } from './productos/productos';
 import { ProductoForm } from './productos/components/producto-form/producto-form';
 import { ProductoList } from './productos/components/producto-list/producto-list';
-import { Trabajadores } from './trabajadores/components/trabajadores'; 
-import { TrabajadorFormComponent } from './trabajadores/components/trabajador-form/trabajador-form.component';
-import { TrabajadorListComponent } from './trabajadores/components/trabajador-list/trabajador-list.component';
+import { PersonasComponent } from './personas/personas';
+import { PersonList } from './personas/components/person-list/person-list';
+import { PersonForm } from './personas/components/person-form/person-form';
 @NgModule({
   declarations: [
     App,
@@ -29,11 +28,18 @@ import { TrabajadorListComponent } from './trabajadores/components/trabajador-li
     Productos,
     ProductoForm,
     ProductoList,
-    Trabajadores,
-    TrabajadorFormComponent,
-    TrabajadorListComponent
+    PersonasComponent,
+    PersonList,
+    PersonForm,
   ],
-  imports: [BrowserModule, CommonModule, AppRoutingModule, ReactiveFormsModule, FormsModule, HttpClientModule],
+  imports: [
+    BrowserModule,
+    CommonModule,
+    AppRoutingModule,
+    ReactiveFormsModule,
+    FormsModule,
+    HttpClientModule,
+  ],
   providers: [provideBrowserGlobalErrorListeners()],
   bootstrap: [App],
 })

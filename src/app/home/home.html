@@ -14,8 +14,8 @@
         <button class="btn btn-secondary" (click)="selectSection('productos')">
           Productos
         </button>
-        <button class="btn btn-tertiary" (click)="selectSection('trabajadores')">
-          Trabajadores
+        <button class="btn btn-tertiary" (click)="selectSection('personas')">
+          Personas
         </button>
       </div>
     </div>
@@ -30,11 +30,9 @@
       <app-productos></app-productos>
     </div>
 
-    <!-- Sección Trabajadores -->
-    <div *ngIf="selectedSection === 'trabajadores'">
-      <div class="section-placeholder">
-       <app-trabajadores></app-trabajadores>
-      </div>
+    <!-- Sección Personas -->
+    <div *ngIf="selectedSection === 'personas'">
+      <app-personas></app-personas>
     </div>
   </div>
 </div>

@@ -1,0 +1,22 @@
+<h2>Lista de Personas</h2>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Documento</th>
+    <th>Email</th>
+    <th>Acciones</th>
+  </tr>
+
+  <tr *ngFor="let p of persons">
+    <td>{{ p.id }}</td>
+    <td>{{ p.name }} {{ p.last_name }}</td>
+    <td>{{ p.document_number }}</td>
+    <td>{{ p.email }}</td>
+    <td>
+      <button type="button" (click)="requestEdit(p)">Editar</button>
+      <button type="button" (click)="delete(p.id)">Eliminar</button>
+    </td>
+  </tr>
+</table>
