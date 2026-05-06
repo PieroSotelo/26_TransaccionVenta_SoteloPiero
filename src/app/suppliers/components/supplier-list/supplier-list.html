@@ -1,0 +1,64 @@
+<div class="list-container">
+  <div class="list-header">
+    <h3>Listado de Proveedores</h3>
+    <div class="filter-buttons">
+      <button 
+        [class.active]="filterStatus === 'A'" 
+        (click)="setFilter('A')"
+        class="filter-btn"
+      >
+        Activos
+      </button>
+      <button 
+        [class.active]="filterStatus === 'I'" 
+        (click)="setFilter('I')"
+        class="filter-btn"
+      >
+        Inactivos
+      </button>
+      <button 
+        [class.active]="filterStatus === 'ALL'" 
+        (click)="setFilter('ALL')"
+        class="filter-btn"
+      >
+        Todos
+      </button>
+    </div>
+  </div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre Comercial</th>
+        <th>RUC</th>
+        <th>Teléfono</th>
+        <th>Email</th>
+        <th>UBIGEO</th>
+        <th>Dirección</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let supplier of suppliers" [class.inactive]="supplier.status === 'I'">
+        <td>{{ supplier.id }}</td>
+        <td>{{ supplier.commercial_name }}</td>
+        <td>{{ supplier.ruc }}</td>
+        <td>{{ supplier.phone }}</td>
+        <td>{{ supplier.email }}</td>
+        <td>{{ supplier.ubigeo_code }}</td>
+        <td>{{ supplier.address }}</td>
+        <td>
+          <span [class.badge-active]="supplier.status === 'A'" [class.badge-inactive]="supplier.status === 'I'">
+            {{ supplier.status === 'A' ? 'Activo' : 'Inactivo' }}
+          </span>
+        </td>
+        <td>
+          <button class="btn-edit" (click)="requestEdit(supplier)">Editar</button>
+          <button class="btn-delete" (click)="delete(supplier.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="suppliers.length === 0" class="no-data">No hay proveedores disponibles</p>
+</div>

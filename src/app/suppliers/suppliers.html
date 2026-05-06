@@ -1,0 +1,16 @@
+<div class="suppliers-container">
+  <h2>Gestión de Proveedores</h2>
+  <div class="content">
+    <div class="form-section">
+      <app-supplier-form
+        [supplierEdit]="supplierEdit"
+        (saved)="onSaved()"
+      ></app-supplier-form>
+    </div>
+    <div class="list-section">
+      <app-supplier-list
+        (edit)="onEdit($event)"
+      ></app-supplier-list>
+    </div>
+  </div>
+</div>

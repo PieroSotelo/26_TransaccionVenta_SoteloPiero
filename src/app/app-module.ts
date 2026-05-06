@@ -17,6 +17,9 @@ import { ProductoList } from './productos/components/producto-list/producto-list
 import { PersonasComponent } from './personas/personas';
 import { PersonList } from './personas/components/person-list/person-list';
 import { PersonForm } from './personas/components/person-form/person-form';
+import { Suppliers } from './suppliers/suppliers';
+import { SupplierForm } from './suppliers/components/supplier-form/supplier-form';
+import { SupplierList } from './suppliers/components/supplier-list/supplier-list';
 @NgModule({
   declarations: [
     App,
@@ -31,6 +34,9 @@ import { PersonForm } from './personas/components/person-form/person-form';
     PersonasComponent,
     PersonList,
     PersonForm,
+    Suppliers,
+    SupplierForm,
+    SupplierList,
   ],
   imports: [
     BrowserModule,
