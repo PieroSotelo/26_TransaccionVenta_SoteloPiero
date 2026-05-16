@@ -1,6 +1,8 @@
-﻿<form [formGroup]="form" (ngSubmit)="submit()">
-  <h3>{{ isEdit ? 'Editar Producto' : 'Nuevo Producto' }}</h3>
+<!--Formulario reactivo-->
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <h3>{{ isEdit ? 'Editar Producto' : 'Crear Nuevo Producto' }}</h3>
 
+  <!--Categeria-->
   <div class="form-group">
     <label for="category_id">ID de categoría</label>
     <input
@@ -14,7 +16,7 @@
       La categoría es requerida
     </div>
   </div>
-
+  <!--Proovedor-->
   <div class="form-group">
     <label for="supplier_id">ID de proveedor</label>
     <input
@@ -28,20 +30,15 @@
       El proveedor es requerido
     </div>
   </div>
-
+  <!--Nombre-->
   <div class="form-group">
     <label for="name">Nombre del producto</label>
-    <input
-      id="name"
-      type="text"
-      formControlName="name"
-      placeholder="Ej: Herbicida"
-    />
+    <input id="name" type="text" formControlName="name" placeholder="Ej: Herbicida" />
     <div *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="error">
       El nombre es requerido y debe tener al menos 3 caracteres
     </div>
   </div>
-
+  <!--Descripción-->
   <div class="form-group">
     <label for="description">Descripción</label>
     <input
@@ -55,19 +52,16 @@
     </div>
   </div>
 
+  <!--Unidad de medida-->
   <div class="form-group">
     <label for="media_unit">Unidad de medida</label>
-    <input
-      id="media_unit"
-      type="text"
-      formControlName="media_unit"
-      placeholder="Ej: kg"
-    />
+    <input id="media_unit" type="text" formControlName="media_unit" placeholder="Ej: kg" />
     <div *ngIf="form.get('media_unit')?.invalid && form.get('media_unit')?.touched" class="error">
       La unidad de medida es requerida
     </div>
   </div>
 
+  <!--precio-->
   <div class="form-group">
     <label for="unit_price">Precio unitario</label>
     <input
@@ -82,20 +76,20 @@
       El precio debe ser un número mayor o igual a 0
     </div>
   </div>
-
+  <!--Fecha de vencimiento-->
   <div class="form-group">
     <label for="expiration_date">Fecha de vencimiento</label>
-    <input
-      id="expiration_date"
-      type="datetime-local"
-      formControlName="expiration_date"
-    />
-    <div *ngIf="form.get('expiration_date')?.invalid && form.get('expiration_date')?.touched" class="error">
+    <input id="expiration_date" type="datetime-local" formControlName="expiration_date" />
+    <div
+      *ngIf="form.get('expiration_date')?.invalid && form.get('expiration_date')?.touched"
+      class="error"
+    >
       La fecha de vencimiento es requerida
     </div>
   </div>
 
-  <div class="form-group checkbox">
+  <!--Estado-->
+  <div class="form-group" *ngIf="isEdit">
     <label for="state">Estado</label>
     <select id="state" formControlName="state">
       <option value="A">Activo</option>
@@ -103,12 +97,11 @@
     </select>
   </div>
 
+  <!--Botones de acción-->
   <div class="form-actions">
     <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
       {{ isEdit ? 'Actualizar' : 'Crear' }}
     </button>
-    <button type="button" class="btn btn-secondary" (click)="cancel()">
-      Cancelar
-    </button>
+    <button type="button" class="btn btn-secondary" (click)="cancel()">Cancelar</button>
   </div>
 </form>

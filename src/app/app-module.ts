@@ -1,42 +1,57 @@
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import {CommonModule} from '@angular/common';
+import {ReactiveFormsModule, FormsModule} from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing-module';
+
+//Componente raíz y página de inicio
 import { App } from './app';
-import { Header } from './components/header/header';
 import { Home } from './home/home';
-import { Clients } from './clients/clients';
-import { ClientForm } from './components/client-form/client-form';
-import { ClientList } from './components/client-list/client-list';
-import { Productos } from './productos/productos';
-import { ProductoForm } from './productos/components/producto-form/producto-form';
-import { ProductoList } from './productos/components/producto-list/producto-list';
-import { PersonasComponent } from './personas/personas';
-import { PersonList } from './personas/components/person-list/person-list';
-import { PersonForm } from './personas/components/person-form/person-form';
-import { Suppliers } from './suppliers/suppliers';
-import { SupplierForm } from './suppliers/components/supplier-form/supplier-form';
-import { SupplierList } from './suppliers/components/supplier-list/supplier-list';
+
+//Componentes compartidos
+import { Header } from './shared/components/header/header';
+
+//Features personas
+//import { PersonasComponent } from './features/personas/pages/personas';
+//import { PersonList} from './features/personas/components/person-list/person-list';
+//import { PersonForm } from './features/personas/components/person-form/person-form';
+
+//Feature productos
+import { Productos } from './features/productos/pages/productos';
+import { ProductoList } from './features/productos/components/producto-list/producto-list';
+import { ProductoForm } from './features/productos/components/producto-form/producto-form';
+
+//Feature Suppliers
+//import { Suppliers } from './features/suppliers/pages/suppliers';
+//import { SupplierList } from './features/suppliers/components/supplier-list/supplier-list';
+//import { SupplierForm } from './features/suppliers/components/supplier-form/supplier-form';
+
 @NgModule({
   declarations: [
+    //Base
     App,
-    Header,
     Home,
-    Clients,
-    ClientForm,
-    ClientList,
+
+    //Shared
+    Header,
+
+    //Personas
+    //PersonasComponent,
+    //PersonList,
+    //PersonForm,
+
+    //Productos
     Productos,
-    ProductoForm,
     ProductoList,
-    PersonasComponent,
-    PersonList,
-    PersonForm,
-    Suppliers,
-    SupplierForm,
-    SupplierList,
+    ProductoForm,
+
+    //Suppliers
+    //Suppliers,
+    //SupplierList,
+    //SupplierForm,
+
   ],
   imports: [
     BrowserModule,
@@ -46,7 +61,9 @@ import { SupplierList } from './suppliers/components/supplier-list/supplier-list
     FormsModule,
     HttpClientModule,
   ],
-  providers: [provideBrowserGlobalErrorListeners()],
+  providers: [
+    provideBrowserGlobalErrorListeners()
+  ],
   bootstrap: [App],
 })
-export class AppModule {}
+export class AppModule { }

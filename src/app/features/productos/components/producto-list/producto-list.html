@@ -1,10 +1,14 @@
-﻿<div class="productos-list">
+<!--Contenedor principal de la lista-->
+<div class="productos-list">
+  <!--Mensaje vacio cuando no hay productos -->
   <div *ngIf="productos.length === 0" class="empty-state">
     <p>{{ emptyMessage }}</p>
   </div>
 
+  <!--Tabla de productos -->
   <div *ngIf="productos.length > 0" class="table-responsive">
     <table class="productos-table">
+      <!--Encabezados de columnas-->
       <thead>
         <tr>
           <th>ID</th>
@@ -19,6 +23,7 @@
           <th>Acciones</th>
         </tr>
       </thead>
+
       <tbody>
         <tr *ngFor="let producto of productos" [class.inactive]="producto.state !== 'A'">
           <td>{{ producto.id }}</td>
@@ -27,7 +32,7 @@
           <td>{{ producto.name }}</td>
           <td>{{ producto.description }}</td>
           <td>{{ producto.media_unit }}</td>
-          <td>S/ {{ producto.unit_price | number:'1.2-2' }}</td>
+          <td>{{ producto.unit_price | number: '1.2-2' }}</td>
           <td>{{ producto.expiration_date }}</td>
           <td>
             <span class="status" [class.active]="producto.state === 'A'">
@@ -37,11 +42,7 @@
           <td>
             <div class="action-buttons">
               <ng-container *ngIf="producto.state === 'A'; else restoreButton">
-                <button
-                  class="btn btn-edit"
-                  (click)="editProducto(producto.id)"
-                  title="Editar"
-                >
+                <button class="btn btn-edit" (click)="editProducto(producto.id)" title="Editar">
                   Editar
                 </button>
                 <button
