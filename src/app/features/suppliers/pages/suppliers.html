@@ -21,6 +21,13 @@
       </div>
     </div>
 
+    <!-- Botón para recargar la lista -->
+    <div class="list-actions">
+      <button class="btn btn-list" (click)="loadSuppliers()">
+        Listar proveedores
+      </button>
+    </div>
+
     <div class="list-section">
       <app-supplier-list 
         [suppliers]="suppliers" 

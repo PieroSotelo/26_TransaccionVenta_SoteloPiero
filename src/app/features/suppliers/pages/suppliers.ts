@@ -21,7 +21,12 @@ export class SuppliersComponent implements OnInit {
 
   loadSuppliers(): void {
     this.suppliersService.getAllSuppliers().subscribe({
-      next: (data: Supplier[]) => this.suppliers = data,
+      next: (data: Supplier[]) => {
+        console.log('Proveedores cargados:', data);
+        // Mostrar todos los proveedores (activos e inactivos)
+        this.suppliers = data;
+        console.log('Proveedores en la lista:', this.suppliers);
+      },
       error: (err: any) => console.error('Error al cargar proveedores:', err)
     });
   }
@@ -44,7 +49,10 @@ export class SuppliersComponent implements OnInit {
   deleteSupplier(id: number): void {
     if (confirm('¿Estas seguro de que deseas desactivar este proveedor?')) {
       this.suppliersService.softDeleteSupplier(id).subscribe({
-        next: () => this.loadSuppliers(),
+        next: (result: any) => {
+          console.log('Proveedor eliminado lógicamente:', result);
+          this.loadSuppliers();
+        },
         error: (err: any) => console.error('Error al desactivar proveedor:', err)
       });
     }
@@ -52,7 +60,10 @@ export class SuppliersComponent implements OnInit {
 
   restoreSupplier(id: number): void {
     this.suppliersService.restoreSupplier(id).subscribe({
-      next: () => this.loadSuppliers(),
+      next: (result: any) => {
+        console.log('Proveedor restaurado:', result);
+        this.loadSuppliers();
+      },
       error: (err: any) => console.error('Error al restaurar proveedor:', err)
     });
   }

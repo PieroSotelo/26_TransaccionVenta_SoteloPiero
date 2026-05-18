@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, switchMap } from 'rxjs';
+import { Observable, switchMap, catchError, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { Supplier } from '../interfaces/suppliers.interface';
 
@@ -31,8 +31,19 @@ export class SuppliersService {
   private readonly apiUrl = 'http://localhost:8080/api/v1/supplier';
 
   getAllSuppliers(): Observable<Supplier[]> {
-    return this.http.get<any>(this.apiUrl).pipe(
-      map(response => this.toList(response))
+    // Cambiar a /all cuando el backend esté configurado para devolver todos
+    return this.http.get<any>(`${this.apiUrl}/all`).pipe(
+      map(response => {
+        console.log('Respuesta del backend (todos):', response);
+        return this.toList(response);
+      }),
+      // Si falla, intenta con el endpoint antiguo (solo activos)
+      catchError(() => {
+        console.warn('Endpoint /all no disponible, usando endpoint estándar');
+        return this.http.get<any>(this.apiUrl).pipe(
+          map(response => this.toList(response))
+        );
+      })
     );
   }
 
@@ -51,31 +62,63 @@ export class SuppliersService {
   }
 
   updateSupplier(id: number, data: Partial<Supplier>): Observable<Supplier> {
+    console.log(`updateSupplier called con id=${id}, data:`, data);
+    
+    // Si está cambiando el status a 'I' (inactivo), usar el endpoint de delete
+    if (data.status === 'I') {
+      console.log(`Status es 'I', usando endpoint PATCH DELETE`);
+      return this.http.patch<BackendSupplier>(`${this.apiUrl}/delete/${id}`, {}).pipe(
+        map(backendData => {
+          console.log('Respuesta del delete:', backendData);
+          return this.fromBackend(backendData);
+        })
+      );
+    }
+    
+    // Si está cambiando de 'I' a 'A' (restaurar), usar el endpoint de restore
+    if (data.status === 'A') {
+      console.log(`Status es 'A', verificando si necesita restore...`);
+      // Obtener el supplier actual para ver su status anterior
+      return this.findSupplierById(id).pipe(
+        switchMap(current => {
+          if (current.status === 'I') {
+            console.log(`Status actual es 'I', usando endpoint PATCH RESTORE`);
+            return this.http.patch<BackendSupplier>(`${this.apiUrl}/restore/${id}`, {});
+          } else {
+            // Status es 'A', hacer update normal
+            console.log(`Status actual es 'A', haciendo UPDATE normal`);
+            const payload = this.toBackend(data as Supplier);
+            return this.http.put<BackendSupplier>(`${this.apiUrl}/${id}`, payload);
+          }
+        }),
+        map(backendData => {
+          console.log('Respuesta del update:', backendData);
+          return this.fromBackend(backendData);
+        })
+      );
+    }
+    
+    // Update normal para otros cambios
     const payload = this.toBackend(data as Supplier);
     console.log(`PUT /api/v1/supplier/${id} con:`, payload);
     return this.http.put<BackendSupplier>(`${this.apiUrl}/${id}`, payload).pipe(
-      map(backendData => this.fromBackend(backendData))
+      map(backendData => {
+        console.log('Respuesta del update:', backendData);
+        return this.fromBackend(backendData);
+      })
     );
   }
 
   softDeleteSupplier(id: number): Observable<Supplier> {
-    return this.findSupplierById(id).pipe(
-      switchMap(supplier => {
-        const payload = this.toStatePayload(supplier, 'I');
-        payload.deleted_date = this.toBackendTimestamp();
-        return this.http.put<BackendSupplier>(`${this.apiUrl}/${id}`, payload);
-      }),
+    console.log(`PATCH /api/v1/supplier/delete/${id}`);
+    return this.http.patch<BackendSupplier>(`${this.apiUrl}/delete/${id}`, {}).pipe(
       map(backendData => this.fromBackend(backendData))
     );
   }
 
   restoreSupplier(id: number): Observable<Supplier> {
-    return this.findSupplierById(id).pipe(
-      switchMap(supplier => {
-        const payload = this.toStatePayload(supplier, 'A');
-        payload.restored_date = this.toBackendTimestamp();
-        return this.http.put<BackendSupplier>(`${this.apiUrl}/${id}`, payload);
-      }),
+    console.log(`PATCH /api/v1/supplier/restore/${id}`);
+    return this.http.patch<BackendSupplier>(`${this.apiUrl}/restore/${id}`, {}).pipe(
       map(backendData => this.fromBackend(backendData))
     );
   }
