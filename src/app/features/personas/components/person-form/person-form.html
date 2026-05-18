@@ -1,22 +1,8 @@
 <div class="page">
-
-  <!-- HEADER -->
-  <div class="header">
-    <div>
-      <h1>Gestión de Personas</h1>
-      <p>Administra clientes y trabajadores</p>
-    </div>
-
-    <button class="btn-back">← Atrás</button>
-  </div>
-
-  <!-- CONTENIDO -->
   <div class="container">
-
-    <h2>Nuevo Registro</h2>
+    <h2>{{ personEdit ? 'Editar Registro' : 'Nuevo Registro' }}</h2>
 
     <form [formGroup]="form" (ngSubmit)="save()" class="form">
-
       <label>Ubigeo (6 dígitos)</label>
       <input formControlName="ubigeo_code" placeholder="Ej: 150101" />
 
@@ -58,12 +44,13 @@
       </select>
 
       <div class="buttons">
-        <button type="submit" class="btn-primary">Guardar</button>
-        <button type="button" class="btn-secondary">Cancelar</button>
+        <button type="submit" class="btn-primary">
+          {{ personEdit ? 'Actualizar' : 'Guardar' }}
+        </button>
+        <button type="button" class="btn-secondary" (click)="onCancel()">
+          Cancelar
+        </button>
       </div>
-
     </form>
-
   </div>
-
 </div>

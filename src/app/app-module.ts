@@ -25,9 +25,9 @@ import { SupplierListComponent } from './features/suppliers/components/supplier-
 import { SupplierFormComponent } from './features/suppliers/components/supplier-form/supplier-form';
 
 // Feature Personas
-import { PersonasComponent } from './personas/personas';
-import { PersonForm } from './personas/components/person-form/person-form';
-import { PersonList } from './personas/components/person-list/person-list';
+import { PersonasComponent } from './features/personas/pages/personas';
+import { PersonForm } from './features/personas/components/person-form/person-form';
+import { PersonList } from './features/personas/components/person-list/person-list';
 
 @NgModule({
   declarations: [

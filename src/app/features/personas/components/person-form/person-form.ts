@@ -1,15 +1,17 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { PersonasService, Person } from '../../../services/personas';
+import { PersonasService } from '../../services/personas.service';
+import { Person } from '../../interfaces/person.interface';
 
 @Component({
   selector: 'app-person-form',
   standalone: false,
   templateUrl: './person-form.html',
-  styleUrl: './person-form.css',
+  styleUrls: ['./person-form.css'],
 })
-export class PersonForm {
+export class PersonForm implements OnChanges {
   @Output() saved = new EventEmitter<void>();
+  @Output() cancel = new EventEmitter<void>();
   @Input() personEdit: Person | null = null;
 
   form: FormGroup;
@@ -72,5 +74,9 @@ export class PersonForm {
       this.saved.emit();
       this.form.reset();
     });
+  }
+
+  onCancel(): void {
+    this.cancel.emit();
   }
 }
