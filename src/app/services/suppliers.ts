@@ -42,7 +42,7 @@ interface BackendSupplierListResponse {
 })
 export class SuppliersService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'http://localhost:8080/api/v1/supplier';
+  private readonly baseUrl = 'http://localhost:8085/api/v1/supplier';
 
   getAllSuppliers(): Observable<Supplier[]> {
     return this.http.get<BackendSupplier[]>(this.baseUrl).pipe(

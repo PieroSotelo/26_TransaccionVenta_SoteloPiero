@@ -47,7 +47,7 @@ export class PersonasService {
   private readonly http = inject(HttpClient);
 
   // Backend (según swagger): /api/person
-  private readonly baseUrl = 'http://localhost:8080/api/person';
+  private readonly baseUrl = 'http://localhost:8085/api/person';
 
   getAllPersonas(): Observable<Person[]> {
     return this.http

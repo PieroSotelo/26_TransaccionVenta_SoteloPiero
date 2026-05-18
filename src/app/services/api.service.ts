@@ -28,7 +28,7 @@ interface BackendClient {
 })
 export class ApiService {
 	private readonly http = inject(HttpClient);
-	private readonly baseUrl = 'http://localhost:8080/api/clientes';
+	private readonly baseUrl = 'http://localhost:8085/api/clientes';
 
 	getAllClients(): Observable<Client[]> {
 		return this.http

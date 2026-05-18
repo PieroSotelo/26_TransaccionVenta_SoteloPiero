@@ -28,7 +28,7 @@ interface BackendSupplierListResponse {
 })
 export class SuppliersService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8080/api/v1/supplier';
+  private readonly apiUrl = 'http://localhost:8085/api/v1/supplier';
 
   getAllSuppliers(): Observable<Supplier[]> {
     // Cambiar a /all cuando el backend esté configurado para devolver todos

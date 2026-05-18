@@ -14,9 +14,13 @@ interface BackendProducto {
   expiration_date?: string;
   state?: string;
   created_date?: string;
+  createdDate?: string;
   update_date?: string;
+  updateDate?: string;
   deleted_date?: string | null;
+  deletedDate?: string | null;
   restored_date?: string | null;
+  restoredDate?: string | null;
 }
 
 interface BackendProductoListResponse {
@@ -24,10 +28,12 @@ interface BackendProductoListResponse {
   Count?: number;
 }
 
+type ProductoAction = 'update' | 'delete' | 'restore';
+
 @Injectable({ providedIn: 'root' })
 export class ProductosService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'http://localhost:8080/api/product';
+  private readonly baseUrl = 'http://localhost:8085/api/product';
 
   getAllProductos(): Observable<Producto[]> {
     return this.http
@@ -41,21 +47,40 @@ export class ProductosService {
       .pipe(map((p) => this.fromBackend(p)));
   }
 
-  createProducto(data: Omit<Producto, 'id' | 'created_date' | 'update_date' | 'deleted_date' | 'restored_date'>): Observable<Producto> {
+  createProducto(data: Omit<Producto, 'id' | 'created_date' | 'updated_date' | 'deleted_date' | 'restored_date'>): Observable<Producto> {
+    const now = this.toBackendTimestamp();
     const payload = {
       ...this.toBackend(data),
-      created_date: this.toBackendTimestamp(),
+      created_date: now,
+      createdDate: now,
       update_date: null,
+      updateDate: null,
       deleted_date: null,
+      deletedDate: null,
       restored_date: null,
+      restoredDate: null,
     };
     return this.http
       .post<BackendProducto>(`${this.baseUrl}/save`, payload)
       .pipe(map((p) => this.fromBackend(p)));
   }
 
-  updateProducto(id: number, data: Omit<Producto, 'id' | 'created_date' | 'update_date' | 'deleted_date' | 'restored_date'>): Observable<Producto> {
-    const payload = this.toBackend(data);
+  updateProducto(
+    id: number,
+    data: Omit<Producto, 'id' | 'created_date' | 'updated_date' | 'deleted_date' | 'restored_date'>,
+    action: ProductoAction = 'update'
+  ): Observable<Producto> {
+    const now = this.toBackendTimestamp();
+    const payload = {
+      ...this.toBackend(data),
+      update_date: now,
+      updateDate: now,
+      deleted_date: action === 'delete' ? now : null,
+      deletedDate: action === 'delete' ? now : null,
+      restored_date: action === 'restore' ? now : null,
+      restoredDate: action === 'restore' ? now : null,
+    };
+
     return this.http
       .put<BackendProducto>(`${this.baseUrl}/${id}`, payload)
       .pipe(
@@ -65,14 +90,24 @@ export class ProductosService {
   }
 
   softDeleteProducto(id: number): Observable<Producto> {
-    return this.findProductoById(id).pipe(
-      switchMap((p) => this.updateProducto(id, this.toStatePayload(p, 'I')))
+    return this.http.patch<BackendProducto>(`${this.baseUrl}/delete/${id}`, {}).pipe(
+      map((p) => this.fromBackend(p)),
+      catchError(() =>
+        this.findProductoById(id).pipe(
+          switchMap((p) => this.updateProducto(id, this.toStatePayload(p, 'I'), 'delete'))
+        )
+      )
     );
   }
 
   restoreProducto(id: number): Observable<Producto> {
-    return this.findProductoById(id).pipe(
-      switchMap((p) => this.updateProducto(id, this.toStatePayload(p, 'A')))
+    return this.http.patch<BackendProducto>(`${this.baseUrl}/restore/${id}`, {}).pipe(
+      map((p) => this.fromBackend(p)),
+      catchError(() =>
+        this.findProductoById(id).pipe(
+          switchMap((p) => this.updateProducto(id, this.toStatePayload(p, 'A'), 'restore'))
+        )
+      )
     );
   }
 
@@ -87,14 +122,14 @@ export class ProductosService {
       unit_price: p.unit_price ?? 0,
       expiration_date: p.expiration_date ?? '',
       state: p.state ?? 'A',
-      created_date: p.created_date,
-      updated_date: p.update_date,
-      deleted_date: p.deleted_date ?? null,
-      restored_date: p.restored_date ?? null,
+      created_date: p.createdDate ?? p.created_date,
+      updated_date: p.updateDate ?? p.update_date,
+      deleted_date: p.deletedDate ?? p.deleted_date ?? null,
+      restored_date: p.restoredDate ?? p.restored_date ?? null,
     };
   }
 
-  private toBackend(p: Omit<Producto, 'id' | 'created_date' | 'update_date' | 'deleted_date' | 'restored_date'>): BackendProducto {
+  private toBackend(p: Omit<Producto, 'id' | 'created_date' | 'updated_date' | 'deleted_date' | 'restored_date'>): BackendProducto {
     return {
       category_id: p.category_id,
       supplier_id: p.supplier_id,
@@ -123,7 +158,7 @@ export class ProductosService {
     return `${y}-${m}-${d}T${h}:${min}:${s}`;
   }
 
-  private toStatePayload(p: Producto, state: string): Omit<Producto, 'id' | 'created_date' | 'update_date' | 'deleted_date' | 'restored_date'> {
+  private toStatePayload(p: Producto, state: string): Omit<Producto, 'id' | 'created_date' | 'updated_date' | 'deleted_date' | 'restored_date'> {
     return {
       category_id: p.category_id,
       supplier_id: p.supplier_id,

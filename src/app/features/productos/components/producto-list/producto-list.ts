@@ -43,4 +43,14 @@ export class ProductoList {
     restoreProducto(id: number) {
         this.onRestore.emit(id);
     }
+
+    getActionLabel(producto: Producto): string {
+        if (producto.deleted_date) return 'Eliminado';
+        if (producto.updated_date) return 'Editado';
+        return 'Creado';
+    }
+
+    getActionDate(producto: Producto): string | null {
+        return producto.deleted_date ?? producto.updated_date ?? producto.created_date ?? null;
+    }
 }

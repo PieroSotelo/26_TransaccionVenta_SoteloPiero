@@ -13,6 +13,17 @@
   display: inline-block; padding: 3px 7px; border-radius: 3px; background: #eee; color: #333; font-size: 11px;
 }
 
+.action-label {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.action-date {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #666;
+}
+
 .action-buttons { display: flex; gap: 6px; }
 .btn {
   border: 1px solid #ccc; border-radius: 4px; background: #ececec; padding: 5px 8px; font-size: 12px; cursor: pointer;

@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
 // Página de inicio
-import { Home } from './home/home';
+import { Home } from './shared/pages/home/home';
 
 // Feature Productos
 import { Productos } from './features/productos/pages/productos';

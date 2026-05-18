@@ -8,10 +8,11 @@ import { AppRoutingModule } from './app-routing-module';
 
 // Componente raíz y página de inicio
 import { App } from './app';
-import { Home } from './home/home';
+import { Home } from './shared/pages/home/home';
 
 // Componentes compartidos
 import { Header } from './shared/components/header/header';
+import { CrudLayout } from './shared/components/crud-layout/crud-layout';
 
 // Feature productos
 import { Productos } from './features/productos/pages/productos';
@@ -23,6 +24,11 @@ import { SuppliersComponent } from './features/suppliers/pages/suppliers';
 import { SupplierListComponent } from './features/suppliers/components/supplier-list/supplier-list';
 import { SupplierFormComponent } from './features/suppliers/components/supplier-form/supplier-form';
 
+// Feature Personas
+import { PersonasComponent } from './personas/personas';
+import { PersonForm } from './personas/components/person-form/person-form';
+import { PersonList } from './personas/components/person-list/person-list';
+
 @NgModule({
   declarations: [
     // Base
@@ -31,6 +37,7 @@ import { SupplierFormComponent } from './features/suppliers/components/supplier-
 
     // Shared
     Header,
+    CrudLayout,
 
     // Productos
     Productos,
@@ -41,6 +48,11 @@ import { SupplierFormComponent } from './features/suppliers/components/supplier-
     SuppliersComponent,
     SupplierListComponent,
     SupplierFormComponent,
+
+    // Personas
+    PersonasComponent,
+    PersonForm,
+    PersonList,
   ],
   imports: [
     BrowserModule,
