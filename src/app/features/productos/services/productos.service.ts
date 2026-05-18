@@ -27,7 +27,7 @@ interface BackendProductoListResponse {
 @Injectable({ providedIn: 'root' })
 export class ProductosService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'http://localhost:8085/api/product';
+  private readonly baseUrl = 'http://localhost:8080/api/product';
 
   getAllProductos(): Observable<Producto[]> {
     return this.http

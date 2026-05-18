@@ -1,53 +1,43 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-//Página de inicio
+// Página de inicio
 import { Home } from './home/home';
 
-//Feature Personas
-//import { PersonasComponent } from './features/personas/pages/personas';
-
-//Feature Productos
+// Feature Productos
 import { Productos } from './features/productos/pages/productos';
 
-//Feature Suppliers
-//import { Suppliers } from './features/suppliers/pages/suppliers'; 
+// Feature Suppliers ——> ¡IMPORTADO! 🚀
+import { SuppliersComponent } from './features/suppliers/pages/suppliers';
 
-//Definición de rutas
+// Definición de rutas
 const routes: Routes = [
-
-  //Ruta raíz redirige a Home
+  // Ruta raíz redirige a Home por defecto
   {
     path: '',
     redirectTo: 'home',
     pathMatch: 'full',
   },
 
-  //Home
+  // Home
   {
     path: 'home',
     component: Home,
   },
 
-  //Personas
-  //{
-    //path: 'personas',
-    //component: PersonasComponent,
-  //},
-
-  //Productos
+  // Productos
   {
     path: 'productos',
     component: Productos,
   },
 
-  //Suppliers
-  //{
-    //path: 'suppliers',
-    //component: Suppliers,
-  //},
+  // Suppliers ——> ¡RUTA ACTIVA! 🚀
+  {
+    path: 'suppliers',
+    component: SuppliersComponent,
+  },
 
-  //Rutas no encontradas
+  // Rutas no encontradas redirigen al Home
   {
     path: '**',
     redirectTo: 'home',

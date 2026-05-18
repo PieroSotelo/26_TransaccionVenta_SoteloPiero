@@ -2,7 +2,6 @@
   <app-header [showBackButton]="selectedSection !== null" (onBack)="goBack()"></app-header>
 
   <div class="content">
-    <!-- Pantalla de selección -->
     <div *ngIf="!selectedSection" class="selection-screen">
       <h1>Gestión de la Tienda de AgroQuimicos</h1>
       <p>Selecciona una sección para administrar</p>
@@ -11,28 +10,19 @@
         <button class="btn btn-secondary" (click)="selectSection('productos')">
           Productos
         </button>
-        <!--<button class="btn btn-tertiary" (click)="selectSection('personas')">
-          Personas
-        </button>-->
-        <!--<button class="btn btn-quaternary" (click)="selectSection('suppliers')">
+
+        <button class="btn btn-primary" (click)="selectSection('suppliers')">
           Proveedores
-        </button>-->
+        </button>
       </div>
     </div>
 
-    <!-- Sección Productos -->
     <div *ngIf="selectedSection === 'productos'">
       <app-productos></app-productos>
     </div>
 
-    <!-- Sección Personas -->
-    <!--<div *ngIf="selectedSection === 'personas'">
-      <app-personas></app-personas>
-    </div>-->
-
-    <!-- Sección Proveedores -->
-    <!--<div *ngIf="selectedSection === 'suppliers'">
+    <div *ngIf="selectedSection === 'suppliers'">
       <app-suppliers></app-suppliers>
-    </div>-->
+    </div>
   </div>
 </div>
