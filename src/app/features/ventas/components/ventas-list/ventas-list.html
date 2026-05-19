@@ -1,0 +1,27 @@
+<section class="ventas-list">
+  <h2>Listado de Ventas</h2>
+  <table class="ventas-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Productos</th>
+        <th>Fecha</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let v of ventas">
+        <td>{{ v.id }}</td>
+        <td>{{ v.client.name }} {{ v.client.last_name }}</td>
+        <td>
+          <span *ngFor="let item of v.items; let last = last">
+            {{ item.quantity }}x {{ item.name }}<span *ngIf="!last">, </span>
+          </span>
+        </td>
+        <td>{{ v.date | date:'short' }}</td>
+        <td>{{ v.total | number:'1.2-2' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

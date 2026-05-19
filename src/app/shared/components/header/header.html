@@ -8,6 +8,14 @@
             <p>{{ subtitle }}</p>
          </div>
 
+            <nav class="main-nav">
+               <a routerLink="/home">Home</a>
+               <a routerLink="/productos">Productos</a>
+               <a routerLink="/ventas">Ventas</a>
+               <a routerLink="/personas">Personas</a>
+               <a routerLink="/suppliers">Proveedores</a>
+            </nav>
+
          <!--Botón atrás-->
          <button *ngIf="showBackButton" class="btn-back" (click)="goBack()">
             ← Atrás

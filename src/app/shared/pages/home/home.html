@@ -14,4 +14,15 @@
   <div *ngIf="selectedSection === 'suppliers'">
     <app-suppliers></app-suppliers>
   </div>
+
+  <div *ngIf="selectedSection === 'ventas'" class="ventas-section">
+    <div class="ventas-container">
+      <div class="left">
+        <app-venta-form></app-venta-form>
+      </div>
+      <div class="right">
+        <app-ventas-list></app-ventas-list>
+      </div>
+    </div>
+  </div>
 </app-crud-layout>

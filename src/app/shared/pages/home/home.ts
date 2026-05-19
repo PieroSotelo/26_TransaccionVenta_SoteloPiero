@@ -13,6 +13,7 @@ export class Home {
     { id: 'productos', label: 'Productos', tone: 'blue' },
     { id: 'personas', label: 'Personas', tone: 'green' },
     { id: 'suppliers', label: 'Proveedores', tone: 'yellow' },
+    { id: 'ventas', label: 'Transacciones (Ventas)', tone: 'blue' },
   ];
 
   selectSection(section: string): void {

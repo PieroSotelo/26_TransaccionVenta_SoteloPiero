@@ -1,0 +1,7 @@
+.venta-form { padding: 12px; border: 1px solid #ddd; border-radius: 6px; background: #fff }
+.venta-form .field { margin-bottom: 8px }
+.products-table { width: 100%; border-collapse: collapse; margin-bottom: 8px }
+.products-table th, .products-table td { border: 1px solid #eee; padding: 6px }
+.controls { margin-bottom: 8px }
+.summary { font-weight: bold }
+.error { color: red; margin-top: 8px }

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 export interface CrudLayoutCard {
   id: string;
@@ -10,7 +11,8 @@ export interface CrudLayoutCard {
   selector: 'app-crud-layout',
   templateUrl: './crud-layout.html',
   styleUrls: ['./crud-layout.css'],
-  standalone: false,
+  standalone: true,
+  imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CrudLayout {

@@ -9,6 +9,8 @@ import { Productos } from './features/productos/pages/productos';
 
 // Feature Suppliers ——> ¡IMPORTADO! 🚀
 import { SuppliersComponent } from './features/suppliers/pages/suppliers';
+// Feature Ventas
+import { VentasPage } from './features/ventas/pages/ventas/ventas';
 
 // Definición de rutas
 const routes: Routes = [
@@ -35,6 +37,12 @@ const routes: Routes = [
   {
     path: 'suppliers',
     component: SuppliersComponent,
+  },
+
+  // Ventas
+  {
+    path: 'ventas',
+    component: VentasPage,
   },
 
   // Rutas no encontradas redirigen al Home

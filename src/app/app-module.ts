@@ -29,15 +29,19 @@ import { PersonasComponent } from './features/personas/pages/personas';
 import { PersonForm } from './features/personas/components/person-form/person-form';
 import { PersonList } from './features/personas/components/person-list/person-list';
 
+// Feature Ventas
+import { VentasPage } from './features/ventas/pages/ventas/ventas';
+import { VentaForm } from './features/ventas/components/venta-form/venta-form';
+import { VentasList } from './features/ventas/components/ventas-list/ventas-list';
+
 @NgModule({
   declarations: [
     // Base
     App,
-    Home,
 
     // Shared
     Header,
-    CrudLayout,
+    Home,
 
     // Productos
     Productos,
@@ -61,6 +65,12 @@ import { PersonList } from './features/personas/components/person-list/person-li
     ReactiveFormsModule,
     FormsModule,
     HttpClientModule,
+    // Shared standalone
+    CrudLayout,
+    // Ventas (standalone) — import instead of declare
+    VentasPage,
+    VentaForm,
+    VentasList,
   ],
   providers: [
     provideBrowserGlobalErrorListeners()
